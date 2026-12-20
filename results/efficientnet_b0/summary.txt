@@ -1,0 +1,76 @@
+
+============================================================
+SMART TRAFFIC SIGN RECOGNITION
+EFFICIENTNET-B0 - TRANSFER LEARNING
+============================================================
+
+DATASET
+------------------------------------------------------------
+Dataset: GTSRB
+Classes: 43
+
+Training Images: 31379
+Validation Images: 7830
+Testing Images: 12630
+
+Shared Groups: 0
+
+ARCHITECTURE
+------------------------------------------------------------
+Input: 30 x 30 x 3
+
+Training-only Data Augmentation
+Resize: 30 x 30 -> 224 x 224
+Pixel Scale: 0-1 -> 0-255
+
+Backbone: EfficientNet-B0
+Pretrained Weights: ImageNet
+Global Average Pooling
+
+Dropout: 0.3
+Dense Softmax: 43 Classes
+
+Parameters: 4,104,654
+
+TRAINING
+------------------------------------------------------------
+Random Seed: 42
+Optimizer: Adam
+Batch Size: 16
+
+Stage 1:
+Feature Extraction
+Initial LR: 0.001
+Completed Epochs: 12
+Best Epoch: 12
+
+Stage 2:
+Fine-Tuning
+Initial LR: 1e-05
+Completed Epochs: 20
+Best Epoch: 15
+
+EarlyStopping: Enabled
+ModelCheckpoint: Enabled
+ReduceLROnPlateau: Enabled
+
+Training Time: 29244.78 seconds
+
+VALIDATION RESULTS
+------------------------------------------------------------
+Accuracy: 88.44%
+Loss: 0.4537
+
+FINAL TEST RESULTS
+------------------------------------------------------------
+Accuracy: 86.78%
+Precision: 81.93%
+Recall: 79.95%
+F1-Score: 80.09%
+Specificity: 99.68%
+Top-3 Accuracy: 96.56%
+
+Test Loss: 0.4978
+Inference Time: 208.76 seconds
+
+============================================================

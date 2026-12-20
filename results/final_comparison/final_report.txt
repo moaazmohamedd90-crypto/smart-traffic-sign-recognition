@@ -1,0 +1,98 @@
+SMART TRAFFIC SIGN RECOGNITION
+FINAL MODEL PERFORMANCE COMPARISON
+=================================================================
+
+1. EXPERIMENT OVERVIEW
+
+Dataset: German Traffic Sign Recognition Benchmark
+Number of Classes: 43
+Evaluation: Group-Aware Training/Validation Split
+Models: Basic CNN, DF-CNN, DF-CNN Improved, EfficientNet-B0
+
+2. INDIVIDUAL MODEL RESULTS
+
+
+MODEL: Basic CNN
+--------------------------------------------------
+Validation Accuracy (%): 95.13%
+Test Accuracy (%): 94.13%
+Precision (%): 93.18%
+Recall (%): 90.68%
+F1-Score (%): 91.45%
+Specificity (%): 99.86%
+Top-3 Accuracy (%): 98.60%
+Validation Loss: 0.1930
+Test Loss: 0.2736
+Parameters: 426,475
+Training Time: 403.61 seconds
+Inference Time: 1.40 seconds
+Absolute Validation-Test Gap: 1.01 percentage points
+
+MODEL: DF-CNN
+--------------------------------------------------
+Validation Accuracy (%): 96.88%
+Test Accuracy (%): 95.54%
+Precision (%): 92.35%
+Recall (%): 93.62%
+F1-Score (%): 92.80%
+Specificity (%): 99.89%
+Top-3 Accuracy (%): 98.75%
+Validation Loss: 0.1398
+Test Loss: 0.2133
+Parameters: 164,459
+Training Time: 1133.11 seconds
+Inference Time: 2.01 seconds
+Absolute Validation-Test Gap: 1.34 percentage points
+
+MODEL: EfficientNet-B0
+--------------------------------------------------
+Validation Accuracy (%): 88.44%
+Test Accuracy (%): 86.78%
+Precision (%): 81.93%
+Recall (%): 79.95%
+F1-Score (%): 80.09%
+Specificity (%): 99.68%
+Top-3 Accuracy (%): 96.56%
+Validation Loss: 0.4537
+Test Loss: 0.4978
+Parameters: 4,104,654
+Training Time: 29244.78 seconds
+Inference Time: 208.76 seconds
+Absolute Validation-Test Gap: 1.66 percentage points
+
+3. BEST OBSERVED RESULTS
+
+Highest Test Accuracy: DF-CNN (95.54%)
+Highest Macro F1-Score: DF-CNN (92.80%)
+Fewest Parameters: DF-CNN (164,459)
+
+4. GENERALIZATION ANALYSIS
+
+The validation-test accuracy gap measures the difference between two held-out datasets. It is not equivalent to the train-validation overfitting gap.
+Training-history curves should also be inspected for divergence between training and validation performance.
+Training accuracy can be affected by augmentation and dropout, so these gaps are diagnostic rather than definitive proof of overfitting.
+
+Training-history diagnostics (best validation-loss epoch per stage):
+          Model              Stage  Best History Epoch  Training Accuracy (%)  Validation Accuracy (%)  Train-Val Accuracy Gap (pp)  Training Loss  Validation Loss
+      Basic CNN       single_stage                  28              92.593771                95.134097                    -2.540326       0.223555         0.193041
+         DF-CNN       single_stage                  37              98.180312                96.641123                     1.539189       0.060897         0.131397
+EfficientNet-B0 feature_extraction                  12              86.484593                76.475096                    10.009497       0.422299         0.780905
+EfficientNet-B0        fine_tuning                  27              96.943814                88.441890                     8.501923       0.095064         0.453718
+
+5. EFFICIENCY ANALYSIS
+
+Parameter count measures model size but does not directly measure energy consumption.
+Training and inference times depend on hardware, batch size, input resolution and execution setup. Timing comparisons must be interpreted with these differences in mind.
+
+6. EVALUATION LIMITATIONS
+
+The known training-validation sequence overlap was removed using the group-aware split.
+Zero shared groups and image paths do not exclude every possible form of data leakage.
+Multiple model experiments were evaluated on the official test set. Repeated test inspection can introduce model-selection bias.
+Results are observational comparisons of different architectures and training setups, not controlled ablation experiments.
+
+7. CONCLUSION
+
+The highest observed test accuracy was achieved by DF-CNN, reaching 95.54%.
+The final discussion should consider both predictive performance and computational cost.
+=================================================================

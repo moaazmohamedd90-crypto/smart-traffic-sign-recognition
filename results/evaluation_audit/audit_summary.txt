@@ -1,0 +1,16 @@
+
+SMART TRAFFIC SIGN RECOGNITION
+EVALUATION AUDIT
+
+Training Images: 31367
+Validation Images: 7842
+Testing Images: 12630
+
+Training Groups: 1307
+Validation Groups: 1306
+Shared Groups: 1306
+
+Training Images in Shared Groups: 31337
+Validation Images in Shared Groups: 7842
+
+Validation Group Overlap: 100.00%

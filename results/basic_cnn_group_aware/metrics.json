@@ -1,0 +1,23 @@
+{
+    "model": "Basic CNN Group-Aware Augmented",
+    "dataset": "GTSRB",
+    "seed": 42,
+    "train_images": 31379,
+    "validation_images": 7830,
+    "test_images": 12630,
+    "shared_groups": 0,
+    "parameters": 426475,
+    "best_epoch": 28,
+    "completed_epochs": 35,
+    "validation_accuracy": 0.9513409733772278,
+    "validation_loss": 0.19304153323173523,
+    "accuracy": 0.9412509897070467,
+    "precision_macro": 0.9317704579417584,
+    "recall_macro": 0.9068153891290897,
+    "f1_macro": 0.9144564284937643,
+    "specificity_macro": 0.9985852990981848,
+    "top3_accuracy": 0.9859857559204102,
+    "test_loss": 0.2735610008239746,
+    "training_time_sec": 403.61057138442993,
+    "inference_time_sec": 1.399763822555542
+}

@@ -1,0 +1,70 @@
+
+============================================================
+SMART TRAFFIC SIGN RECOGNITION
+BASIC CNN - GROUP AWARE + AUGMENTATION
+============================================================
+
+DATASET
+------------------------------------------------------------
+Dataset: GTSRB
+Classes: 43
+
+Training Images: 31379
+Validation Images: 7830
+Testing Images: 12630
+
+Shared Groups: 0
+
+MODEL ARCHITECTURE
+------------------------------------------------------------
+Input: 30 x 30 x 3
+
+Conv2D: 32 Filters
+MaxPooling2D
+
+Conv2D: 64 Filters
+MaxPooling2D
+
+Flatten
+Dense: 128
+Dropout: 0.5
+Softmax: 43 Classes
+
+Parameters: 426,475
+
+TRAINING SETTINGS
+------------------------------------------------------------
+Random Seed: 42
+Optimizer: Adam
+Learning Rate: 0.001
+Batch Size: 64
+
+Data Augmentation: Enabled
+Early Stopping: Enabled
+Monitor: val_loss
+Patience: 7
+
+Maximum Epochs: 50
+Completed Epochs: 35
+Best Epoch: 28
+
+Training Time: 403.61 seconds
+
+VALIDATION
+------------------------------------------------------------
+Accuracy: 95.13%
+Loss: 0.1930
+
+FINAL TEST RESULTS
+------------------------------------------------------------
+Accuracy: 94.13%
+Precision: 93.18%
+Recall: 90.68%
+F1-Score: 91.45%
+Specificity: 99.86%
+Top-3 Accuracy: 98.60%
+
+Test Loss: 0.2736
+Inference Time: 1.40 seconds
+
+============================================================

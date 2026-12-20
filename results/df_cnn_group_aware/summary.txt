@@ -1,0 +1,67 @@
+
+============================================================
+SMART TRAFFIC SIGN RECOGNITION
+DF-CNN GROUP-AWARE BASELINE
+============================================================
+
+DATASET
+------------------------------------------------------------
+Dataset: GTSRB
+Classes: 43
+
+Train Images: 31379
+Validation Images: 7830
+Test Images: 12630
+
+Shared Train/Validation Groups: 0
+
+ARCHITECTURE
+------------------------------------------------------------
+Input: 30 x 30 x 3
+
+Conv2D: 32 Filters
+MaxPooling2D
+
+Conv2D: 64 Filters
+MaxPooling2D
+
+Conv2D: 128 Filters
+MaxPooling2D
+
+Flatten
+Dense: 128
+Dropout: 0.5
+Softmax: 43 Classes
+
+Parameters: 164,459
+
+TRAINING
+------------------------------------------------------------
+Optimizer: Adam
+Learning Rate: 0.0003
+Batch Size: 32
+Maximum Epochs: 50
+
+Completed Epochs: 38
+Best Epoch: 30
+
+Training Time: 1133.11 seconds
+
+VALIDATION
+------------------------------------------------------------
+Validation Accuracy: 96.88%
+Validation Loss: 0.1398
+
+FINAL TEST RESULTS
+------------------------------------------------------------
+Accuracy: 95.54%
+Precision: 92.35%
+Recall: 93.62%
+F1-Score: 92.80%
+Specificity: 99.89%
+Top-3 Accuracy: 98.75%
+
+Test Loss: 0.2133
+Inference Time: 2.01 seconds
+
+============================================================
