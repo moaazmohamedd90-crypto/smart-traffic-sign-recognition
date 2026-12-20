@@ -33,3 +33,6 @@ models/
 !.env.example
 
 DF-CNN_paper_with_cover*.pdf
+
+results/basic_cnn/
+results/df_cnn_original/
